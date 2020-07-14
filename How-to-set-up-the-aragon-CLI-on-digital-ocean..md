@@ -122,7 +122,27 @@ Set up variable for Token Manager
 Next we want to set the token-manager instances as the token-controller on our token.
 
 
-- dao token change-controller $minime $tokens
+- dao token change-controller $minime $tokens --environment aragon:rinkeby
+
+Set up my eth address
+
+- me=0x087EFF8739a31891bcbAA9D07Ed9619D9d820B73
+
+Initialize first permission (replace the addresses)
+
+- dao acl create $DAO $tokens MINT_ROLE $me $me --environment aragon:rinkeby
+
+Successfully executed: “Initialize Token Manager for ADM, whose tokens are not transferable and limited to a maximum of 1 per account”
+
+    Initialize the Token Manager
+
+- dao exec $DAO $tokens initialize $minime false 1 --environment aragon:rinkeby
+
+Congrats 
+Successfully executed: "Initialize Token Manager for ADM, whose tokens are not transferable and limited to a maximum of 1 per account"
+
+
+
 
 
 
