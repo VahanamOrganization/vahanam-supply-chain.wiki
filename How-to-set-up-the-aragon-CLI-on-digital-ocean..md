@@ -14,6 +14,9 @@ we have to set up a non-root user:
 Then set up the firewall:
 
 - ufw allow OpenSSH
+- ufw allow 5001/tcp
+- ufw allow 8080/tcp
+- ufw allow 4001/tcp
 - ufw enable
 - ufw status
 
@@ -57,7 +60,7 @@ Install other dependencies:
 - sudo apt install make
 - sudo apt install g++
 
-Then install aragon-cli:
+Then install aragon-cli: Source: https://hack.aragon.org/docs/cli-intro.html
 
 - npm install -g @aragon/cli
 
@@ -66,4 +69,11 @@ Install the missing package:
 - npm install -g eth-json-rpc-filters
 
 And then run the aragon command to check if everything is working.
+
+Then you have to install IPFS:
+
+- aragon ipfs install
+
+
+
 
