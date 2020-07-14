@@ -82,6 +82,48 @@ To check if everything is running
 
 - aragon ipfs status
 
+To set up a DAO on rinkeby ( this will create a dao with bare-template )
+
+- dao new --environment aragon:rinkeby
+
+DAO address: 0x98D70266FE0FB60CD5c9F591df87B0B146dEB4d2
+
+Set up a bash vaiable like this: 
+- DAO=0x98D70266FE0FB60CD5c9F591df87B0B146dEB4d2
+
+### Setup a token manager
+
+
+
+Deploy a minime token
+
+- dao token new "Admin" "ADM" 0 --environment aragon:rinkeby
+
+Set the address of the token to:
+
+- minime=0x0Ab9a3b2Eca92132f6F399D0d7b4326D0b77f0Cc
+
+Install a token manager
+
+- dao install $DAO token-manager --app-init none --environment aragon:rinkeby
+
+
+
+Check your list of apps to verify the new Token Manager proxy address
+
+- dao apps $DAO --all --environment aragon:rinkeby
+
+Set up variable for Token Manager
+
+- tokens=0x1456eBD341446D091A02158B547Cc271B1AB6A15
+
+
+
+Next we want to set the token-manager instances as the token-controller on our token.
+
+
+- dao token change-controller $minime $tokens
+
 
 
 
