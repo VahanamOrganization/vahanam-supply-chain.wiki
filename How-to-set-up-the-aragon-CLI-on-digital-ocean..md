@@ -11,7 +11,7 @@ we have to set up a non-root user:
 - adduser sammy
 - usermod -aG sudo sammy
 
-Then set up the firewall:
+Then set up the firewall: Source: https://www.configserverfirewall.com/ufw-ubuntu-firewall/ubuntu-firewall-open-port/
 
 - ufw allow OpenSSH
 - ufw allow 5001/tcp
@@ -73,6 +73,14 @@ And then run the aragon command to check if everything is working.
 Then you have to install IPFS:
 
 - aragon ipfs install
+
+When working with aragon you have to run the ipfs first:
+
+- aragon ipfs start
+
+To check if everything is running 
+
+- aragon ipfs status
 
 
 
